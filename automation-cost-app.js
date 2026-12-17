@@ -100,8 +100,10 @@ function restoreInputs() {
     const field = fields.namedItem(name);
     if (field && typeof value === "string") field.value = value;
   }
-  if (!document.querySelector("#example").value) {
-    document.querySelector("#example").value = "custom";
+  const select = document.querySelector("#example");
+  const example = automationExamples[select.value];
+  if (!example || fieldNames.some((name) => fields.namedItem(name).value !== String(example[name]))) {
+    select.value = "custom";
   }
 }
 
