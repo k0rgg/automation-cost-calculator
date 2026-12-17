@@ -68,7 +68,50 @@ function render() {
   }
 }
 
+const storageKey = "automation-cost-inputs";
+const priceNames = ["zapierPrice", "makePrice", "n8nPrice"];
+
+// KRW has no minor unit, so fees must be whole won.
+function syncPriceStep() {
+  const step = fields.namedItem("currency").value === "KRW" ? "1" : "0.01";
+  for (const name of priceNames) {
+    fields.namedItem(name).step = step;
+  }
+}
+
+// Keep inputs when switching between the English and Korean pages.
+function saveInputs() {
+  const values = {};
+  for (const field of fields) {
+    if (field.name) values[field.name] = field.value;
+  }
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify(values));
+  } catch {}
+}
+
+function restoreInputs() {
+  let values;
+  try {
+    values = JSON.parse(sessionStorage.getItem(storageKey));
+  } catch {}
+  if (!values) return;
+  for (const [name, value] of Object.entries(values)) {
+    const field = fields.namedItem(name);
+    if (field && typeof value === "string") field.value = value;
+  }
+  if (!document.querySelector("#example").value) {
+    document.querySelector("#example").value = "custom";
+  }
+}
+
 form.addEventListener("input", render);
+form.addEventListener("input", saveInputs);
+form.addEventListener("change", saveInputs);
+fields.namedItem("currency").addEventListener("change", () => {
+  syncPriceStep();
+  render();
+});
 form.addEventListener("submit", (event) => event.preventDefault());
 document.querySelector("#example").addEventListener("change", (event) => {
   const example = automationExamples[event.target.value];
@@ -83,4 +126,6 @@ for (const name of fieldNames) {
     document.querySelector("#example").value = "custom";
   });
 }
+restoreInputs();
+syncPriceStep();
 render();

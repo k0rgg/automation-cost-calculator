@@ -20,7 +20,7 @@ Example: polling every 15 minutes for 30 days gives 120 runs and 2,760 empty pol
 
 - Uses standard, non-AI operations. Special task rates, AI tokens, runtime charges and overage pricing are not included.
 - Plan limits and fees are whatever you type in. The page does not fetch current prices.
-- Metering rules were checked on 2026-12-12 against the official [Zapier](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier), [Make](https://help.make.com/operations) and [n8n](https://docs.n8n.io/build/understand-workflows/understand-executions.md) documentation.
+- Metering rules were checked on 2026-12-12 against the official [Zapier](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier), [Make](https://help.make.com/operations) and [n8n](https://docs.n8n.io/build/understand-workflows/understand-executions/) documentation.
 
 ## Files
 
