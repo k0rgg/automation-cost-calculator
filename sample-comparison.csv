@@ -1,0 +1,7 @@
+platform,unit,monthly_usage,plan,monthly_allowance,headroom,shortfall,monthly_fee,currency,status
+zapier,tasks,500,Example Zapier A,500,0,0,29.00,USD,lowest_fee_covered
+zapier,tasks,500,Example Zapier B,1000,500,0,49.00,USD,covered
+make,credits,3725,Example Make A,3000,0,725,19.00,USD,over_limit
+make,credits,3725,Example Make B,5000,1275,0,35.00,USD,covered
+n8n,executions,420,Example n8n A,400,0,20,24.00,USD,over_limit
+n8n,executions,420,Example n8n B,1000,580,0,29.00,USD,lowest_fee_covered
